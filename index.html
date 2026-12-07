@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MaratonHUB pomaže u organizaciji volontera Beogradskog maratona." />
+    <meta name="theme-color" content="#f5f7f8" />
+    <link rel="icon" type="image/png" href="/logo-beogradski-maraton.png" />
+    <title>MaratonHUB | Organizacija volontera</title>
+    <style>
+      #startup { max-width: 460px; margin: 12vh auto 0; padding: 24px; color: #1b2329; font: 15px/1.5 system-ui, sans-serif; }
+      #startup h1 { margin: 0 0 8px; font-size: 24px; }
+      #startup p { margin: 0 0 14px; }
+      #startup button { padding: 8px 12px; border: 1px solid #146481; border-radius: 5px; background: #146481; color: #fff; font: inherit; cursor: pointer; }
+    </style>
+    <script>
+      (() => {
+        let failed = false
+        const showFailure = () => {
+          failed = true
+          const startup = document.getElementById('startup')
+          if (!startup || startup.hidden) return
+          document.getElementById('startup-status').textContent = 'MaratonHUB nije uspeo da se učita.'
+          document.getElementById('startup-retry').hidden = false
+        }
+        window.addEventListener('error', event => {
+          if (event.target instanceof HTMLScriptElement || event instanceof ErrorEvent) showFailure()
+        }, true)
+        document.addEventListener('click', event => {
+          if (event.target.id !== 'startup-retry') return
+          const url = new URL(location.href)
+          url.searchParams.set('_refresh', Date.now().toString(36))
+          location.replace(url)
+        })
+        document.addEventListener('DOMContentLoaded', () => { if (failed) showFailure() }, { once: true })
+        window.setTimeout(showFailure, 8000)
+      })()
+    </script>
+  </head>
+  <body>
+    <main id="startup">
+      <h1>MaratonHUB</h1>
+      <p id="startup-status" role="status">Učitavanje aplikacije…</p>
+      <button id="startup-retry" type="button" hidden>Pokušaj ponovo</button>
+      <noscript><p>Uključi JavaScript da bi otvorio aplikaciju.</p></noscript>
+    </main>
+    <div id="app" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
